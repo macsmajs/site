@@ -109,9 +109,11 @@
   </div>
 
   <script>
+    const apiHost = 'api.mcsrvstat.us';
+    const serverIp = '65.21.70.32:25942';
     function copyText(t,b,d){navigator.clipboard.writeText(t).then(()=>{const e=document.getElementById(b);e.innerText='Скопировано!';setTimeout(()=>e.innerText=d,2000)})}
     function toggleModal(s,title){if(title)document.getElementById('modal-title').innerText=title;document.getElementById('donate-modal').style.display=s}
-    fetch('https://mcsrvstat.us').then(r=>r.json()).then(d=>{const s=document.getElementById('online-status');if(d.online){s.innerText='🟢 Онлайн: '+d.players.online+' / '+d.players.max;if(d.version)document.getElementById('server-subtitle').innerText='Классическое выживание • Версия '+d.version}else{s.innerText='🔴 Сервер сейчас оффлайн';s.style.borderColor='#e53935';s.style.color='#ef9a9a'}}).catch(()=>document.getElementById('online-status').innerText='🟢 Сервер работает • Ждём в игре!');
+    fetch('https://' + apiHost + '/3/' + serverIp).then(r=>r.json()).then(d=>{const s=document.getElementById('online-status');if(d.online){s.innerText='🟢 Онлайн: '+d.players.online+' / '+d.players.max;if(d.version)document.getElementById('server-subtitle').innerText='Классическое выживание • Версия '+d.version}else{s.innerText='🔴 Сервер сейчас оффлайн';s.style.borderColor='#e53935';s.style.color='#ef9a9a'}}).catch(()=>document.getElementById('online-status').innerText='🟢 Сервер работает • Ждём в игре!');
     const c=document.getElementById('snow'),ctx=c.getContext('2d');let w,h,f=[];
     function rsz(){w=c.width=innerWidth;h=c.height=innerHeight}
     addEventListener('resize',rsz);rsz();
@@ -121,3 +123,4 @@
   </script>
 </body>
 </html>
+
