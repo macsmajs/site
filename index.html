@@ -1,126 +1,130 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Поле Чудес — Сервер Выживания Minecraft</title>
-  <style>
-    :root{--bg:#111317;--card:rgba(20,24,31,.88);--accent:#4caf50;--danger:#e53935;--discord:#5865F2;--text:#f0f2f5;--muted:#c2c7d0}
-    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
-    html{scroll-behavior:smooth}
-    body{background-image:linear-gradient(rgba(14,17,22,.25),rgba(14,17,22,.65)),url('./bg.jpg');background-position:center center;background-size:cover;background-repeat:no-repeat;background-attachment:fixed;background-color:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
-    #snow{position:fixed;inset:0;pointer-events:none;z-index:50}
-    @keyframes fadeUp{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes pulseGlow{0%,100%{box-shadow:0 0 12px rgba(76,175,80,.35)}50%{box-shadow:0 0 26px rgba(76,175,80,.75)}}
-    @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
-    header{text-align:center;padding:100px 20px 60px;animation:fadeUp .8s ease-out}
-    h1{font-size:3rem;margin-bottom:10px;text-transform:uppercase;text-shadow:0 4px 18px rgba(0,0,0,.85);transition:transform .3s}
-    h1:hover{transform:scale(1.03)}
-    .subtitle{color:#f3f5f8;font-size:1.15rem;margin-bottom:20px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
-    .status-badge{display:inline-block;background:rgba(18,32,20,.85);border:1px solid var(--accent);color:#81c784;padding:6px 16px;border-radius:20px;margin-bottom:20px}
-    .ip-box{display:inline-flex;align-items:center;background:var(--card);border:2px solid var(--accent);border-radius:8px;padding:10px 20px;gap:15px;cursor:pointer;transition:transform .25s,background .25s;animation:pulseGlow 3s infinite}
-    .ip-box:hover{transform:translateY(-4px) scale(1.02);background:rgba(26,32,42,.95)}
-    .ip-text{font-weight:700;font-size:1.2rem}
-    .copy-btn,.buy-btn{background:var(--accent);color:#fff;border:none;padding:9px 18px;border-radius:6px;font-weight:700;cursor:pointer;font-size:1rem;transition:transform .2s,background .2s,box-shadow .2s}
-    .copy-btn:hover,.buy-btn:hover{background:#43a047;transform:translateY(-2px);box-shadow:0 5px 15px rgba(76,175,80,.4)}
-    .copy-btn:active,.buy-btn:active{transform:scale(.96)}
-    .container{max-width:1000px;margin:45px auto;padding:0 20px;animation:fadeUp .9s ease-out}
-    h2{text-align:center;margin-bottom:25px;font-size:1.9rem;text-shadow:0 3px 14px rgba(0,0,0,.9)}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-    .card{background:var(--card);padding:25px;border-radius:10px;text-align:center;border:1px solid rgba(255,255,255,.12);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-    .card:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 12px 28px rgba(0,0,0,.55)}
-    .card h3{margin-bottom:10px;color:var(--accent)}
-    .donate-card{max-width:360px;margin:0 auto;border-color:var(--accent)}
-    .price{font-size:1.7rem;font-weight:700;margin:15px 0}
-    .rules-box{background:var(--card);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--danger);border-radius:10px;padding:25px;max-width:750px;margin:0 auto}
-    .rules-list{list-style:none;display:flex;flex-direction:column;gap:12px}
-    .rules-list li{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);padding:12px 16px;border-radius:8px;transition:transform .25s,background .25s}
-    .rules-list li:hover{transform:translateX(8px);background:rgba(255,255,255,.1)}
-    .rule-num{background:var(--danger);font-weight:700;min-width:28px;height:28px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
-    footer{text-align:center;padding:30px;color:var(--muted);background:rgba(14,17,22,.85);margin-top:60px}
-    footer a,.discord-link{color:var(--accent);text-decoration:none;margin:0 10px;cursor:pointer;transition:opacity .2s}
-    footer a:hover,.discord-link:hover{opacity:.8}
-    .discord-link{color:#8ea1e1!important;font-weight:700}
-    .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(4px);align-items:center;justify-content:center;z-index:1000;padding:20px}
-    .modal-box{background:#1a1e26;border:1px solid var(--discord);border-radius:12px;max-width:400px;width:100%;padding:25px;text-align:center;animation:popIn .25s ease-out}
-    .modal-box p{color:var(--muted);margin:12px 0 18px}
-    .nick-row{display:flex;justify-content:space-between;align-items:center;background:#111317;padding:10px 14px;border-radius:8px;margin-bottom:15px;font-weight:700}
-    .discord-btn{display:block;width:100%;background:var(--discord);color:#fff;text-decoration:none;padding:12px;border-radius:8px;font-weight:700;margin-bottom:10px;transition:background .2s,transform .2s}
-    .discord-btn:hover{background:#4752c4;transform:translateY(-2px)}
-    .close-btn{background:none;border:none;color:var(--muted);cursor:pointer;transition:color .2s}
-    .close-btn:hover{color:#fff}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Поле Чудес — Сервер Выживания Minecraft</title>
+<style>
+:root{--bg:#111317;--card:rgba(20,24,31,.86);--accent:#4caf50;--glow:rgba(76,175,80,.45);--danger:#e53935;--discord:#5865F2;--text:#f0f2f5;--muted:#c2c7d0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{background-image:linear-gradient(rgba(14,17,22,.35),rgba(14,17,22,.82)),url('./bg.jpg');background-position:center;background-size:cover;background-attachment:fixed;background-color:var(--bg);color:var(--text);line-height:1.6;min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:50}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 12px rgba(76,175,80,.35)}50%{box-shadow:0 0 28px rgba(76,175,80,.85)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.5}}
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.22,1,.36,1)}
+.reveal.active{opacity:1;transform:translateY(0)}
+header{text-align:center;padding:100px 20px 50px}
+h1{font-size:clamp(2.4rem,6vw,3.6rem);margin-bottom:12px;text-transform:uppercase;letter-spacing:2px;background:linear-gradient(135deg,#fff 30%,#81c784 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 4px 16px rgba(0,0,0,.85));animation:float 4s ease-in-out infinite}
+.subtitle{color:#f3f5f8;font-size:1.15rem;margin-bottom:22px;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+.status-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(18,32,20,.9);border:1px solid var(--accent);color:#81c784;padding:8px 18px;border-radius:25px;margin-bottom:22px;font-weight:600;backdrop-filter:blur(6px)}
+.status-dot{width:10px;height:10px;background:var(--accent);border-radius:50%;animation:pulseDot 1.5s infinite}
+.ip-box{display:inline-flex;align-items:center;background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:12px 22px;gap:16px;cursor:pointer;backdrop-filter:blur(8px);transition:transform .25s,background .25s;animation:pulseGlow 3s infinite}
+.ip-box:hover{transform:translateY(-4px) scale(1.03);background:rgba(26,32,42,.95)}
+.ip-text{font-weight:700;font-size:1.25rem}
+.copy-btn,.buy-btn{background:var(--accent);color:#fff;border:none;padding:10px 20px;border-radius:8px;font-weight:700;cursor:pointer;font-size:1rem;transition:transform .2s,background .2s,box-shadow .2s}
+.copy-btn:hover,.buy-btn:hover{background:#43a047;transform:translateY(-2px);box-shadow:0 6px 20px var(--glow)}
+.copy-btn:active,.buy-btn:active{transform:scale(.95)}
+.container{max-width:680px;margin:45px auto;padding:0 20px}
+h2{text-align:center;margin-bottom:25px;font-size:1.95rem;text-shadow:0 3px 14px rgba(0,0,0,.9)}
+.col{display:flex;flex-direction:column;gap:20px}
+.card{background:var(--card);padding:28px 25px;border-radius:14px;text-align:center;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden;width:100%}
+.card::before{content:'';position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);transition:left .6s}
+.card:hover::before{left:150%}
+.card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 14px 32px rgba(0,0,0,.6),0 0 15px rgba(76,175,80,.2)}
+.icon{font-size:2.4rem;margin-bottom:10px;display:inline-block;transition:transform .3s}
+.card:hover .icon{transform:scale(1.18) rotate(6deg)}
+.card h3{margin-bottom:10px;color:var(--accent);font-size:1.35rem}
+.eco-card{border-color:rgba(76,175,80,.45);background:linear-gradient(145deg,rgba(22,28,36,.92),rgba(18,30,22,.9))}
+.donate-card{border-color:var(--accent)}
+.price{font-size:1.9rem;font-weight:800;margin:15px 0;color:#fff}
+.rules-box{background:var(--card);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--danger);border-radius:14px;padding:24px;backdrop-filter:blur(8px)}
+.rules-list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.rules-list li{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.05);padding:14px 18px;border-radius:10px;transition:transform .25s,background .25s}
+.rules-list li:hover{transform:translateX(8px);background:rgba(255,255,255,.1)}
+.rule-num{background:var(--danger);font-weight:700;min-width:30px;height:30px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center}
+footer{text-align:center;padding:35px 20px;color:var(--muted);background:rgba(14,17,22,.9);margin-top:65px;border-top:1px solid rgba(255,255,255,.08)}
+footer a,.discord-link{color:var(--accent);text-decoration:none;margin:0 10px;cursor:pointer;transition:opacity .2s}
+footer a:hover,.discord-link:hover{opacity:.8}
+.discord-link{color:#8ea1e1!important;font-weight:700}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);align-items:center;justify-content:center;z-index:1000;padding:20px}
+.modal-box{background:#1a1e26;border:1px solid var(--discord);border-radius:14px;max-width:400px;width:100%;padding:28px;text-align:center;animation:popIn .25s ease-out;box-shadow:0 15px 40px rgba(0,0,0,.7)}
+.modal-box p{color:var(--muted);margin:12px 0 18px}
+.nick-row{display:flex;justify-content:space-between;align-items:center;background:#111317;padding:10px 14px;border-radius:8px;margin-bottom:15px;font-weight:700}
+.discord-btn{display:block;width:100%;background:var(--discord);color:#fff;text-decoration:none;padding:12px;border-radius:8px;font-weight:700;margin-bottom:12px;transition:background .2s,transform .2s}
+.discord-btn:hover{background:#4752c4;transform:translateY(-2px)}
+.close-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:.95rem;transition:color .2s}
+.close-btn:hover{color:#fff}
+</style>
 </head>
 <body>
-  <canvas id="snow"></canvas>
-  <header>
-    <h1>ПОЛЕ ЧУДЕС</h1>
-    <p class="subtitle" id="server-subtitle">Классическое выживание без лишних модов • Заходи и строй!</p>
-    <div><span class="status-badge" id="online-status">Загрузка онлайна...</span></div>
-    <div class="ip-box" onclick="copyText('65.21.70.32:25942','copy-label','Скопировать IP')">
-      <span class="ip-text">65.21.70.32:25942</span>
-      <button class="copy-btn" id="copy-label">Скопировать IP</button>
-    </div>
-  </header>
-
-  <div class="container">
-    <h2>Особенности выживания</h2>
-    <div class="grid">
-      <div class="card"><h3>Защита от гриферов</h3><p>Удобная система привата регионов и честная игра — ваши постройки под надёжной защитой.</p></div>
-      <div class="card"><h3>Живая экономика</h3><p>Торгуйте с другими игроками, открывайте свои магазины и развивайтесь без дисбаланса.</p></div>
-      <div class="card"><h3>Стабильный мир</h3><p>Редкие вайпы, высокий TPS без лагов и отзывчивая администрация всегда на связи.</p></div>
-    </div>
-  </div>
-
-  <div class="container" id="rules">
-    <h2>Правила сервера</h2>
-    <div class="rules-box">
-      <ul class="rules-list">
-        <li><span class="rule-num">1</span><span>Запрещено начинать PvP без причины.</span></li>
-        <li><span class="rule-num">2</span><span>Запрещено взрывать или ломать дома других игроков.</span></li>
-        <li><span class="rule-num">3</span><span>Запрещено воровать ресурсы из домов других игроков.</span></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="container" id="donate">
-    <h2>Поддержать сервер</h2>
-    <div class="card donate-card">
-      <h3>Телепортация</h3>
-      <p>Открывает возможность телепортироваться на сервере (/tp, /tpa, /home).</p>
-      <div class="price">90 ₽</div>
-      <button class="buy-btn" onclick="toggleModal('flex', 'Покупка «Телепортация» (90 ₽)')">Купить</button>
-    </div>
-  </div>
-
-  <footer>
-    <p><span class="discord-link" onclick="toggleModal('flex', 'Связаться с администратором')">Discord: shade_3333</span> • <a href="#rules">Правила сервера</a> • <a href="#donate">Донат</a></p>
-    <p style="margin-top:10px;font-size:.9rem">© 2026 Поле Чудес (65.21.70.32:25942). Не связано с Mojang AB.</p>
-  </footer>
-
-  <div class="modal-overlay" id="donate-modal" onclick="if(event.target.id==='donate-modal')toggleModal('none')">
-    <div class="modal-box">
-      <h3 id="modal-title">Покупка «Телепортация» (90 ₽)</h3>
-      <p>1. Скопируйте ник администратора в Discord.<br>2. Добавьте в друзья и напишите сообщение:</p>
-      <div class="nick-row"><span>shade_3333</span><button class="copy-btn" id="copy-nick" onclick="copyText('shade_3333','copy-nick','Скопировать')">Скопировать</button></div>
-      <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="discord-btn">Открыть Discord</a>
-      <button class="close-btn" onclick="toggleModal('none')">Закрыть</button>
-    </div>
-  </div>
-
-  <script>
-    const apiHost = 'api.mcsrvstat.us';
-    const serverIp = '65.21.70.32:25942';
-    function copyText(t,b,d){navigator.clipboard.writeText(t).then(()=>{const e=document.getElementById(b);e.innerText='Скопировано!';setTimeout(()=>e.innerText=d,2000)})}
-    function toggleModal(s,title){if(title)document.getElementById('modal-title').innerText=title;document.getElementById('donate-modal').style.display=s}
-    fetch('https://' + apiHost + '/3/' + serverIp).then(r=>r.json()).then(d=>{const s=document.getElementById('online-status');if(d.online){s.innerText='🟢 Онлайн: '+d.players.online+' / '+d.players.max;if(d.version)document.getElementById('server-subtitle').innerText='Классическое выживание • Версия '+d.version}else{s.innerText='🔴 Сервер сейчас оффлайн';s.style.borderColor='#e53935';s.style.color='#ef9a9a'}}).catch(()=>document.getElementById('online-status').innerText='🟢 Сервер работает • Ждём в игре!');
-    const c=document.getElementById('snow'),ctx=c.getContext('2d');let w,h,f=[];
-    function rsz(){w=c.width=innerWidth;h=c.height=innerHeight}
-    addEventListener('resize',rsz);rsz();
-    for(let i=0;i<90;i++)f.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*3+1.5,s:Math.random()*1.2+.5,d:Math.random()*2});
-    function drw(){ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();for(let p of f){ctx.moveTo(p.x,p.y);ctx.arc(p.x,p.y,p.r,0,Math.PI*2);p.y+=p.s;p.x+=Math.sin(p.y*.015+p.d)*.6;if(p.y>h){p.y=-5;p.x=Math.random()*w}}ctx.fill();requestAnimationFrame(drw)}
-    drw();
-  </script>
-</body>
-</html>
-
+<canvas id="snow"></canvas>
+<header>
+<h1>ПОЛЕ ЧУДЕС</h1>
+<p class="subtitle" id="server-subtitle">Классическое выживание без лишних модов • Заходи и строй!</p>
+<div><span class="status-badge" id="online-status"><span class="status-dot"></span><span id="status-text">Загрузка онлайна...</span></span></div>
+<div class="ip-box" onclick="copyText('65.21.70.32:25942','copy-label','Скопировать IP')">
+<span class="ip-text">65.21.70.32:25942</span>
+<button class="copy-btn" id="copy-label">Скопировать IP</button>
+</div>
+</header>
+<div class="container reveal">
+<div class="card eco-card">
+<div class="icon">💰</div>
+<h3>Живая экономика</h3>
+<p>Торгуйте с другими игроками, открывайте свои магазины и развивайтесь без дисбаланса. Все ресурсы добываются честным трудом, а цены формируют сами игроки!</p>
+</div>
+</div>
+<div class="container reveal">
+<h2>Почему стоит зайти к нам?</h2>
+<div class="col">
+<div class="card"><div class="icon">🤝</div><h3>Дружное комьюнити</h3><p>У нас не принято токсичить и мешать новичкам. Игроки легко объединяются в города, строят общие фермы и помогают друг другу.</p></div>
+<div class="card"><div class="icon">⚖️</div><h3>Никакого Pay-to-Win</h3><p>Донат не дает креатива, админок или имбовых вещей. Все находятся в равных условиях — решает только ваш скилл и фантазия.</p></div>
+<div class="card"><div class="icon">⚡</div><h3>Комфорт без лагов</h3><p>Мощное железо, стабильный TPS 20 и редкие вайпы. Ваши масштабные постройки и механизмы будут жить долго и работать плавно.</p></div>
+</div>
+</div>
+<div class="container reveal" id="rules">
+<h2>Правила сервера</h2>
+<div class="rules-box">
+<ul class="rules-list">
+<li><span class="rule-num">1</span><span>Запрещено начинать PvP без причины.</span></li>
+<li><span class="rule-num">2</span><span>Запрещено взрывать или ломать дома других игроков.</span></li>
+<li><span class="rule-num">3</span><span>Запрещено воровать ресурсы из домов других игроков.</span></li>
+</ul>
+</div>
+</div>
+<div class="container reveal" id="donate">
+<h2>Поддержать сервер</h2>
+<div class="card donate-card">
+<div class="icon">✨</div>
+<h3>Телепортация</h3>
+<p>Открывает возможность телепортироваться на сервере (/tp, /tpa, /home).</p>
+<div class="price">90 ₽</div>
+<button class="buy-btn" onclick="toggleModal('flex','Покупка «Телепортация» (90 ₽)')">Купить</button>
+</div>
+</div>
+<footer>
+<p><span class="discord-link" onclick="toggleModal('flex','Связаться с администратором')">Discord: shade_3333</span> • <a href="#rules">Правила сервера</a> • <a href="#donate">Донат</a></p>
+<p style="margin-top:10px;font-size:.9rem">© 2026 Поле Чудес (65.21.70.32:25942). Не связано с Mojang AB.</p>
+</footer>
+<div class="modal-overlay" id="donate-modal" onclick="if(event.target.id==='donate-modal')toggleModal('none')">
+<div class="modal-box">
+<h3 id="modal-title">Покупка «Телепортация» (90 ₽)</h3>
+<p>1. Скопируйте ник администратора в Discord.<br>2. Добавьте в друзья и напишите сообщение:</p>
+<div class="nick-row"><span>shade_3333</span><button class="copy-btn" id="copy-nick" onclick="copyText('shade_3333','copy-nick','Скопировать')">Скопировать</button></div>
+<a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="discord-btn">Открыть Discord</a>
+<button class="close-btn" onclick="toggleModal('none')">Закрыть</button>
+</div>
+</div>
+<script>
+const copyText=(t,b,d)=>navigator.clipboard.writeText(t).then(()=>{const e=document.getElementById(b);e.innerText='Скопировано!';setTimeout(()=>e.innerText=d,2000)});
+const toggleModal=(s,t)=>{if(t)document.getElementById('modal-title').innerText=t;document.getElementById('donate-modal').style.display=s};
+Используйте код с осторожностью.
+fetch('mcsrvstat.us').then(r=>r.json()).then(d=>{const b=document.getElementById('online-status'),t=document.getElementById('status-text'),dot=b.querySelector('.status-dot');if(d.online){t.innerText='Онлайн: '+d.players.online+' / '+d.players.max;if(d.version)document.getElementById('server-subtitle').innerText='Классическое выживание • Версия '+d.version}else{t.innerText='Сервер сейчас оффлайн';b.style.borderColor='#e53935';b.style.color='#ef9a9a';dot.style.background='#e53935'}}).catch(()=>document.getElementById('status-text').innerText='Сервер работает • Ждём в игре!');
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('active')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const c=document.getElementById('snow'),ctx=c.getContext('2d');let w,h,f=Array.from({length:85},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()2.8+1.2,s:Math.random()1.1+.4,d:Math.random()2}));
+const rsz=()=>{w=c.width=innerWidth;h=c.height=innerHeight};addEventListener('resize',rsz);rsz();
+const drw=()=>{ctx.clearRect(0,0,w,h);ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();for(let p of f){ctx.moveTo(p.x,p.y);ctx.arc(p.x,p.y,p.r,0,Math.PI2);p.y+=p.s;p.x+=Math.sin(p.y.015+p.d).5;if(p.y>h){p.y=-5;p.x=Math.random()*w}}ctx.fill();requestAnimationFrame(drw)};drw();
